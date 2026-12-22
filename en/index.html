@@ -90,7 +90,7 @@ dialog::backdrop{background:rgba(40,30,25,.55)}
 .ed .cw{max-width:320px;margin-inline:auto;touch-action:none;cursor:grab}
 .ed label.btn{display:flex;align-items:center;margin:8px 0 0;position:relative}
 .ed label,.fl{font-weight:700;font-size:15px;display:block;margin:12px 0 4px}
-input[type=text],input[type=tel],select,textarea{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:light-dark(#fff,#2a211b);color:var(--ink);font:16px Assistant,sans-serif}
+input[type=text],input[type=tel],input[type=email],select,textarea{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:light-dark(#fff,#2a211b);color:var(--ink);font:16px Assistant,sans-serif}
 input[type=range]{width:100%;accent-color:var(--sage);min-height:44px}
 .seg{display:flex;gap:8px;flex-wrap:wrap}
 .seg button,.chip{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 16px Assistant;cursor:pointer}
@@ -241,6 +241,7 @@ footer{padding:28px max(5vw,16px);text-align:center;color:var(--soft);font-size:
     <p class="price">Launch price: <b>₪590</b></p>
     <p>One click creates two files, the print file of your cards and an order summary, and you send them to us on WhatsApp. We'll get back to you for a final check before printing.</p>
     <p>Payment in advance, after your approval:</p>
+    <p class="hint" style="color:inherit;opacity:.9">After you order, we will get back to you within a few business days to confirm the cards and payment. Making your game takes up to 30 business days from payment, and then it ships.</p>
     <div class="pay"><span>Bit</span><span>PayBox</span></div>
   </div>
   <form id="f" novalidate>
@@ -251,9 +252,15 @@ footer{padding:28px max(5vw,16px);text-align:center;color:var(--soft);font-size:
     </div>
     <div class="row">
       <div><label class="fl" for="ff">Family name (for the file)</label><input type="text" id="ff" autocomplete="family-name"></div>
-      <div><label class="fl" for="fc">City for delivery</label><input type="text" id="fc" autocomplete="address-level2"></div>
+      <div><label class="fl" for="fe">Email (we send your confirmation here)</label><input type="email" id="fe" autocomplete="email" inputmode="email"></div>
+    </div>
+    <div class="row">
+      <div><label class="fl" for="fa">Street and house number</label><input type="text" id="fa" autocomplete="street-address"></div>
+      <div><label class="fl" for="fc">City</label><input type="text" id="fc" autocomplete="address-level2"></div>
     </div>
     <div><label class="fl" for="fo">Notes (optional)</label><textarea id="fo" rows="2"></textarea></div>
+    <label style="display:flex;gap:10px;align-items:flex-start;margin:4px 0 14px;font-weight:600;cursor:pointer"><input type="checkbox" id="fk" style="width:22px;height:22px;min-height:0;flex:none;margin-top:2px;accent-color:var(--sage)"><span>I have permission to use these photos. They will be used only to make the game.</span></label>
+    <input type="text" id="fw" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap">
     <button class="btn" type="submit" id="go">Send the order on WhatsApp</button>
     <div class="prog" id="prog" hidden><i></i></div>
     <div id="msg" role="status"></div>
@@ -346,7 +353,7 @@ const sampleImg=new Image();sampleImg.src='../img/sample.jpg';sampleImg.onload=(
 const DB={open:()=>new Promise((r,j)=>{const q=indexedDB.open('ofg-order-en',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)}),
   async put(k,v){const d=await this.open();return new Promise(r=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=r;t.onerror=r})},
   async get(k){const d=await this.open();return new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)})}};
-let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{DB.put('order',{style,seq,chars:chars.map(({img,...c})=>c),form:['fn','fp','ff','fc','fo'].map(i=>$(i).value)}).catch(()=>{})}catch(e){}},400)}
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{DB.put('order',{style,seq,chars:chars.map(({img,...c})=>c),form2:Object.fromEntries(['fn','fp','ff','fe','fa','fc','fo'].map(i=>[i,$(i).value]))}).catch(()=>{})}catch(e){}},400)}
 async function loadImg(blob){const url=URL.createObjectURL(blob);const im=new Image();im.src=url;await im.decode();
   // keep at most 2000 px on the long side: enough for 300 dpi on the 69 mm photo, light on phones
   const m=2000/Math.max(im.width,im.height);if(m>=1)return {img:im,blob};
@@ -389,46 +396,62 @@ dlg.addEventListener('close',()=>{render();save()});
 /* ---------- style ---------- */
 $('styles').addEventListener('click',e=>{const b=e.target.closest('.sty');if(!b)return;style=b.dataset.s;$('styles').querySelectorAll('.sty').forEach(x=>x.setAttribute('aria-pressed',x===b));summary();save()});
 function summary(){const n=chars.length;$('sum').innerHTML=`<b>${n}</b> character cards · style: <b>${esc(style)}</b>${n<10?` · <span style="color:#a8471f">at least 10 characters needed</span>`:''}`}
-['fn','fp','ff','fc','fo'].forEach(i=>$(i).addEventListener('input',save));
+['fn','fp','ff','fe','fa','fc','fo'].forEach(i=>$(i).addEventListener('input',save));
 
+/* ---------- send the order to the business Google Drive (Apps Script web app) ---------- */
+const ENDPOINT='https://script.google.com/macros/s/AKfycbxxN6p7GDVqQTBG44TGvA5mENbs5Xk6DlPpwtCzKBRxw1b8-c57_F44nGJin07U1kdJ/exec'; // paste the Apps Script web-app URL here (ends with /exec); empty = WhatsApp only
+if(ENDPOINT)$('go').textContent='Send my order';
+const b64=f=>new Promise((res,rej)=>{const fr=new FileReader();fr.onload=()=>res(String(fr.result).split(',')[1]);fr.onerror=rej;fr.readAsDataURL(f)});
+async function sendOrder(info,files,lang){
+  const body=JSON.stringify({website:$('fw').value,info:{consent:$('fk').checked,...info,style,count:chars.length,names:chars.map(c=>c.name),lang},files:await Promise.all(files.map(async f=>({name:f.name,data:await b64(f)})))});
+  const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body});
+  const j=await r.json();if(!j.ok)throw new Error(j.error||'failed');return j}
 /* ---------- order files ---------- */
+const BACK=fetch('../img/back-character.jpg').then(r=>r.blob()).then(b=>new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(b)})).catch(()=>null);
 const say=(html,err)=>{const m=$('msg');m.className='on'+(err?' err':'');m.innerHTML=html};
 function summaryCanvas(info){ // A4 page at 150 dpi
   const cv=document.createElement('canvas');cv.width=1240;cv.height=1754;const x=cv.getContext('2d');
   x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.direction='ltr';x.textAlign='left';x.fillStyle='#3b2a20';
   x.font=`64px ${FONT}`;x.fillText('Order: Our Family Game',80,120);
-  x.font='34px Assistant, Arial';const rows=[['Date',info.date],['Name',info.name],['Phone',info.phone],['Family',info.fam],['City',info.city||'-'],['Style',style],['Characters',String(chars.length)],['Language','English'],['Notes',info.notes||'-']];
+  x.font='34px Assistant, Arial';const rows=[['Order no.',info.no],['Date',info.date],['Name',info.name],['Phone',info.phone],['Email',info.email||'-'],['Family',info.fam],['Address',info.addr+', '+info.city],['Price','₪590'],['Style',style],['Characters',String(chars.length)],['Language','English'],['Photo permission','Yes'],['Notes',info.notes||'-']];
   rows.forEach(([k,v],i)=>{x.fillStyle='#7a6252';x.fillText(k+':',80,200+i*48);x.fillStyle='#3b2a20';x.fillText(v,300,200+i*48)});
-  const cols=6,cw=170,chh=Math.round(cw*94/69),top=660;
+  const cols=6,cw=170,chh=Math.round(cw*94/69),top=720;
   chars.forEach((c,i)=>{const cc=document.createElement('canvas');cc.width=cw;drawCard(cc,c);const col=i%cols,row=Math.floor(i/cols);
     const X=80+col*(cw+18),Y=top+row*(chh+52);x.drawImage(cc,X,Y);x.fillStyle='#3b2a20';x.textAlign='center';x.font='22px Assistant, Arial';x.fillText(`${i+1}. ${c.name}`,X+cw/2,Y+chh+28);x.textAlign='left'});
-  x.font='22px Assistant, Arial';x.fillStyle='#7a6252';x.fillText('Print file: one card per page, 3 mm bleed on every side, 300 dpi',80,1710);
+  x.font='22px Assistant, Arial';x.fillStyle='#7a6252';x.fillText('Print file: each card = front page then back page, 3 mm bleed on every side, 300 dpi',80,1710);
   return cv}
 async function buildFiles(info){
   const {jsPDF}=window.jspdf;const prog=$('prog'),bar=prog.firstElementChild;prog.hidden=false;
   const doc=new jsPDF({unit:'mm',format:[MM,MH],orientation:'portrait',compress:true});
   const cv=document.createElement('canvas');cv.width=Math.round(MM/25.4*300); // 815 px = 300 dpi
+  const trim=()=>{const k=72/25.4;doc.getCurrentPageInfo().pageContext.trimBox={bottomLeftX:3*k,bottomLeftY:3*k,topRightX:(MM-3)*k,topRightY:(MH-3)*k}};
+  const back=await BACK;
   for(let i=0;i<chars.length;i++){if(i)doc.addPage([MM,MH],'portrait');drawCard(cv,chars[i]);
-    doc.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',0,0,MM,MH,undefined,'FAST');
-    {const k=72/25.4;doc.getCurrentPageInfo().pageContext.trimBox={bottomLeftX:3*k,bottomLeftY:3*k,topRightX:(MM-3)*k,topRightY:(MH-3)*k}}
+    doc.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',0,0,MM,MH,undefined,'FAST');trim();
+    // back of the same card: sage fills the bleed, the artwork sits on the 63x88 trim
+    doc.addPage([MM,MH],'portrait');doc.setFillColor(123,143,134);doc.rect(0,0,MM,MH,'F');if(back)doc.addImage(back,'JPEG',3,3,MM-6,MH-6,'cardback','FAST');trim();
     bar.style.width=Math.round((i+1)/(chars.length+1)*100)+'%';await new Promise(r=>setTimeout(r,0))}
   const sd=new jsPDF({unit:'mm',format:'a4'});sd.addImage(summaryCanvas(info).toDataURL('image/jpeg',.9),'JPEG',0,0,210,297);
   bar.style.width='100%';
-  const tag=(info.phone.replace(/\D/g,'')||'order')+'-'+info.date.replace(/\./g,'');
+  const tag=info.no;
   return [new File([doc.output('blob')],`cards-print-EN-${tag}.pdf`,{type:'application/pdf'}),new File([sd.output('blob')],`order-summary-EN-${tag}.pdf`,{type:'application/pdf'})]}
 $('f').addEventListener('submit',async e=>{
   e.preventDefault();
-  const info={name:$('fn').value.trim(),phone:$('fp').value.trim(),fam:$('ff').value.trim(),city:$('fc').value.trim(),notes:$('fo').value.trim(),date:new Date().toLocaleDateString('he-IL')};
-  const miss=[];if(chars.length<10)miss.push('at least 10 characters');if(chars.some(c=>!c.name||!c.t))miss.push('a name and sentence on every card');if(!info.name)miss.push('full name');if(!info.phone)miss.push('phone');
+  const info={name:$('fn').value.trim(),phone:$('fp').value.trim(),fam:$('ff').value.trim(),city:$('fc').value.trim(),addr:$('fa').value.trim(),email:$('fe').value.trim(),notes:$('fo').value.trim(),date:new Date().toLocaleDateString('he-IL')};
+  {const d=new Date(),z=n=>String(n).padStart(2,'0');info.no=`${String(d.getFullYear()).slice(2)}${z(d.getMonth()+1)}${z(d.getDate())}-${String(Math.floor(1000+Math.random()*9000))}`}
+  const miss=[];if(chars.length<10)miss.push('at least 10 characters');if(chars.some(c=>!c.name||!c.t))miss.push('a name and sentence on every card');if(!info.name)miss.push('full name');if(!$('fk').checked)miss.push('permission to use the photos');if(!info.phone)miss.push('phone');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(info.email))miss.push('a valid email');if(!info.addr||!info.city)miss.push('delivery address');
   if(miss.length){say('Missing: '+esc(miss.join(', '))+'.',1);return}
   if(!info.fam)info.fam=info.name;
   const go=$('go');go.disabled=true;say('Preparing your files...');
   let files;try{files=await buildFiles(info)}catch(err){go.disabled=false;$('prog').hidden=true;say('Something went wrong creating the files. Please try again, or message us on WhatsApp.',1);return}
-  const text=`New order: Our Family Game (English)\nThe ${info.fam} family\n${info.name}, ${info.phone}${info.city?', '+info.city:''}\nStyle: ${style}\n${chars.length} characters: ${chars.map(c=>c.name).join(', ')}${info.notes?'\nNotes: '+info.notes:''}`;
+  const text=`New order ${info.no}: Our Family Game (English)\nThe ${info.fam} family\n${info.name}, ${info.phone}${info.email?', '+info.email:''}\n${info.addr}, ${info.city}\nStyle: ${style}\n${chars.length} characters: ${chars.map(c=>c.name).join(', ')}${info.notes?'\nNotes: '+info.notes:''}`;
   const wa=`https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+  const thanks=`<b>Thank you, ${esc(info.name)}! Your order is in.</b> Order number: <b>${esc(info.no)}</b>.<br>We will get back to you within a few business days to confirm the cards and payment (Bit or PayBox). Making your game takes up to 30 business days from payment, and then it ships.`;
+  if(ENDPOINT){try{say('Sending your order...');await sendOrder(info,files,'en');go.disabled=false;
+      say(thanks+' A confirmation is on its way to your email.'+` <br><a href="${wa}" target="_blank" rel="noopener">Want to message us? Open the WhatsApp chat with Boaz</a>.`);return}
+    catch(err){say('Direct sending failed, switching to WhatsApp...')}}
   go.disabled=false;
-  try{if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,text});say('Sent! In the share window, pick WhatsApp and choose "Boaz, Our Family Game" (+972-54-450-1480). If you haven\'t sent it yet, you can <a href="'+wa+'" target="_blank" rel="noopener">open the chat here</a> and attach the files.');return}}catch(err){if(err&&err.name==='AbortError'){say('Sharing was cancelled. You can tap again.');return}}
-  // no file sharing here (computer): save both files, then open the chat
+  try{if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,text});say(thanks+' <br>In the share window, pick WhatsApp and choose "Boaz, Our Family Game" (+972-54-450-1480). Can\'t find it? <a href="'+wa+'" target="_blank" rel="noopener">Open the chat directly</a> and attach the files from your downloads.');return}}catch(err){if(err&&err.name==='AbortError'){say('Sharing was cancelled. You can tap again.');return}}
   files.forEach(f=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()});
   say(`Two files were saved to your computer: <b>${esc(files[0].name)}</b> and <b>${esc(files[1].name)}</b>.<ol><li><a href="${wa}" target="_blank" rel="noopener">Open the WhatsApp chat</a>. The message is already written.</li><li>Attach both files from your Downloads folder and send.</li></ol>`);
 });
@@ -437,7 +460,7 @@ $('f').addEventListener('submit',async e=>{
 (async()=>{try{const d=await DB.get('order');if(d&&d.chars&&d.chars.length){style=d.style||style;seq=d.seq||seq;
   $('styles').querySelectorAll('.sty').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===style));
   for(const c of d.chars){try{const {img}=await loadImg(c.blob);chars.push({...c,img})}catch(e){}}
-  (d.form||[]).forEach((v,i)=>{const el=$(['fn','fp','ff','fc','fo'][i]);if(el&&!el.value)el.value=v})}}catch(e){}
+  Object.entries(d.form2||{}).forEach(([k,v])=>{const el=$(k);if(el&&!el.value)el.value=v})}}catch(e){}
   render()})();
 document.fonts.load(`40px ${FONT}`).then(render);
 render();
