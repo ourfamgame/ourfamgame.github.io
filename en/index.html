@@ -448,7 +448,7 @@ $('f').addEventListener('submit',async e=>{
   const wa=`https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
   const thanks=`<b>Thank you, ${esc(info.name)}! Your order is in.</b> Order number: <b>${esc(info.no)}</b>.<br>We will get back to you within a few business days to confirm the cards and payment (Bit or PayBox). Making your game takes up to 30 business days from payment, and then it ships.`;
   if(ENDPOINT){try{say('Sending your order...');await sendOrder(info,files,'en');go.disabled=false;
-      say(thanks+' A confirmation is on its way to your email.'+` <br><a href="${wa}" target="_blank" rel="noopener">Want to message us? Open the WhatsApp chat with Boaz</a>.`);return}
+      say(thanks+' A confirmation is on its way to your email. Can\'t find it? Please check your spam folder.'+` <br><a href="${wa}" target="_blank" rel="noopener">Want to message us? Open the WhatsApp chat with Boaz</a>.`);return}
     catch(err){say('Direct sending failed, switching to WhatsApp...')}}
   go.disabled=false;
   try{if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,text});say(thanks+' <br>In the share window, pick WhatsApp and choose "Boaz, Our Family Game" (+972-54-450-1480). Can\'t find it? <a href="'+wa+'" target="_blank" rel="noopener">Open the chat directly</a> and attach the files from your downloads.');return}}catch(err){if(err&&err.name==='AbortError'){say('Sharing was cancelled. You can tap again.');return}}

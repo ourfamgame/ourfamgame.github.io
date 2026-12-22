@@ -454,7 +454,7 @@ $('f').addEventListener('submit',async e=>{
   const thanks=`<b>תודה, ${esc(info.name)}! ההזמנה התקבלה.</b> מספר ההזמנה: <b>${esc(info.no)}</b>.<br>נחזור אליכם תוך כמה ימי עסקים לאישור הקלפים ולפרטי התשלום (ביט או פייבוקס). אחרי התשלום ההכנה לוקחת עד 30 ימי עסקים, ואז המשחק יוצא למשלוח.`;
   // 1) straight to the business Google Drive, no searching in WhatsApp
   if(ENDPOINT){try{say('שולחים את ההזמנה...');await sendOrder(info,files,'he');go.disabled=false;
-      say(thanks+' שלחנו אישור גם למייל.'+` <br><a href="${wa}" target="_blank" rel="noopener">רוצים לכתוב לנו? פתחו את הצ'אט עם בועז בוואטסאפ</a>.`);return}
+      say(thanks+' שלחנו אישור גם למייל. לא מוצאים אותו? כדאי לבדוק בתיקיית הספאם.'+` <br><a href="${wa}" target="_blank" rel="noopener">רוצים לכתוב לנו? פתחו את הצ'אט עם בועז בוואטסאפ</a>.`);return}
     catch(err){say('השליחה הישירה לא הצליחה, עוברים לשליחה בוואטסאפ...')}}
   go.disabled=false;
   try{if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,text});say(thanks+' <br>בחלון השיתוף בחרו בוואטסאפ את "בועז, המשחק המשפחתי שלנו" (054-4501480). לא מוצאים? <a href="'+wa+'" target="_blank" rel="noopener">פתחו את הצ\'אט ישירות</a> וצרפו את הקבצים מההורדות.');return}}catch(err){if(err&&err.name==='AbortError'){say('השיתוף בוטל. אפשר ללחוץ שוב.');return}}
