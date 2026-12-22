@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Family Game</title>
+<meta name="claude:search" content="English sales page for a family board game shaped like a book that opens into a house board on Friday afternoon. Short video, how to play, and a card builder: upload a photo for each family member, add a name and a sentence, then send the order on WhatsApp with a print-ready file. Warm light tones, sage green and cream.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:"Secular One";src:url(../secular.ttf) format("truetype");font-display:swap}
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf3e8,#241c17);--band:light-dark(#f3e2cc,#2f251e);--card:light-dark(#fffaf3,#3a2e25);
+--ink:light-dark(#3b2a20,#f5e9da);--soft:light-dark(#7a6252,#cdb9a5);
+--sage:#7b8f86;--deep:#5f7569;--sage2:light-dark(#dfe7e2,#34413b);--terra:light-dark(#c4653f,#e08a63);
+--line:light-dark(#e3d2bd,#4a3a2e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Assistant,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Secular One",Assistant,sans-serif;font-weight:400;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(34px,5.2vw,54px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:21px}
+p{margin:0 0 .8em}
+img,video{max-width:100%}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin-inline:auto}
+.lead{font-size:clamp(18px,2vw,21px);color:var(--soft);max-width:36em}
+.hint{font-size:15px;color:var(--soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;border:0;background:var(--terra);color:#fff;font:700 18px Assistant,sans-serif;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.sage{background:var(--sage)}
+.btn[disabled]{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--sage);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);max-width:none}
+nav b{font:400 22px "Secular One",sans-serif}
+nav .btn{min-height:44px;padding:0 20px;font-size:16px}
+/* hero */
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+@media(max-width:820px){.hero .in{grid-template-columns:1fr}.hero .art{order:-1}}
+.show{max-width:540px;margin-inline:auto;border-radius:20px;overflow:hidden;background:#e1d8c7;box-shadow:0 18px 30px rgba(80,50,30,.18)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 100%;margin:0;scroll-snap-align:start}
+.track img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.sctl{display:flex;align-items:center;justify-content:center;gap:10px;padding:6px;background:var(--card)}
+.sctl button{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--ink);font-size:26px;cursor:pointer}
+.dots{display:flex;gap:4px}
+.dots button{font-size:0;position:relative}
+.dots button::after{content:"";position:absolute;inset:17px;border-radius:50%;background:var(--line)}
+.dots button[aria-current=true]::after{background:var(--terra)}
+.sctl .dots button{width:30px}.dots button::after{inset:17px 10px}
+nav b{white-space:nowrap}@media(max-width:420px){nav b{font-size:18px}}
+/* video */
+.video{background:var(--sage);color:#fff}
+.video .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}
+.video p{color:#eef3f0}
+.video video{width:100%;aspect-ratio:1;border-radius:18px;background:#5f7569;display:block}
+@media(max-width:820px){.video .in{grid-template-columns:1fr}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:24px}
+.step{background:var(--card);border-radius:18px;padding:22px;border:1px solid var(--line)}
+.step .n{width:40px;height:40px;border-radius:50%;background:var(--sage2);display:grid;place-items:center;font:400 20px "Secular One";margin-bottom:10px}
+.step p{font-size:16px;margin:0}
+@media(max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+/* builder */
+.build{background:var(--band)}
+.bhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 24px;margin-bottom:18px}
+.count{font:400 20px "Secular One";color:var(--deep)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.tile{position:relative;border:0;padding:0;background:transparent;cursor:pointer;text-align:center;font:inherit;color:inherit}
+.cw{aspect-ratio:63/88;border-radius:10px;overflow:hidden;box-shadow:0 6px 14px rgba(80,50,30,.16);background:#fbf3e4;position:relative}
+.cw canvas{position:absolute;width:109.52%;height:106.82%;left:-4.76%;top:-3.41%}
+.tile .warn{position:absolute;top:8px;inset-inline-start:8px;background:var(--terra);color:#fff;border-radius:999px;font-size:13px;font-weight:700;padding:2px 10px}
+.tile .ex{position:absolute;top:8px;inset-inline-end:8px;background:rgba(255,250,243,.92);color:#3b2a20;border-radius:999px;font-size:13px;font-weight:700;padding:2px 10px}
+.add{aspect-ratio:63/88;border-radius:10px;border:2.5px dashed var(--sage);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--deep);font-weight:700;cursor:pointer;background:var(--card);text-align:center;padding:10px}
+.add span{font:400 44px/1 "Secular One"}
+.add input{position:absolute;width:1px;height:1px;opacity:0}
+.tips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.tips div{background:var(--card);border-radius:14px;padding:14px 16px;font-size:15px;border:1px solid var(--line)}
+@media(max-width:760px){.tips{grid-template-columns:1fr}}
+/* editor */
+dialog{border:0;border-radius:20px;padding:0;width:min(820px,96vw);max-height:94vh;background:var(--card);color:var(--ink);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(40,30,25,.55)}
+.ed{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;padding:20px}
+@media(max-width:680px){.ed{grid-template-columns:1fr}}
+.ed .cw{max-width:320px;margin-inline:auto;touch-action:none;cursor:grab}
+.ed label.btn{display:flex;align-items:center;margin:8px 0 0;position:relative}
+.ed label,.fl{font-weight:700;font-size:15px;display:block;margin:12px 0 4px}
+input[type=text],input[type=tel],select,textarea{width:100%;min-height:48px;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:light-dark(#fff,#2a211b);color:var(--ink);font:16px Assistant,sans-serif}
+input[type=range]{width:100%;accent-color:var(--sage);min-height:44px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button,.chip{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 16px Assistant;cursor:pointer}
+.seg button[aria-pressed=true],.chip[aria-pressed=true]{background:var(--sage);border-color:var(--sage);color:#fff}
+.sents{display:flex;flex-wrap:wrap;gap:6px;max-height:220px;overflow:auto;padding:2px}
+.sents .chip{font:400 15px "Secular One";min-height:40px;padding:0 14px}
+.edbar{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;padding:0 20px 20px}
+.qual{font-size:14px;margin-top:8px;color:var(--soft)}
+.qual.bad{color:var(--terra);font-weight:700}
+/* style */
+.styles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:18px}
+.sty{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:22px;cursor:pointer;text-align:start;font:inherit;color:inherit}
+.sty[aria-pressed=true]{border-color:var(--sage);box-shadow:0 0 0 4px var(--sage2)}
+.sty ol{margin:10px 0 0;padding-inline-start:20px;font-size:15px;color:var(--soft)}
+.sty .ev{margin-top:10px;font-size:15px}
+.sty .ev b{color:var(--terra)}
+@media(max-width:700px){.styles{grid-template-columns:1fr}}
+/* contents + gifts */
+.box ul{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}
+.box li{padding:12px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:baseline}
+.box li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--terra);align-self:center}
+@media(max-width:700px){.box ul{grid-template-columns:1fr}}
+.gifts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.gift{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.gift p{color:var(--soft);font-size:16px;margin:0}
+@media(max-width:760px){.gifts{grid-template-columns:1fr}}
+/* order */
+.order{background:var(--terra);color:#fff}
+.order .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:820px){.order .in{grid-template-columns:1fr}}
+.order p{color:#fff4ec}
+.price{font-size:20px;margin-bottom:14px}.price b{font:400 clamp(40px,5vw,56px)/1 "Secular One",sans-serif;display:block;margin-top:4px}
+.pay{display:flex;gap:10px;flex-wrap:wrap}.pay span{background:rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font-weight:700}
+form{background:#fffaf3;color:#3b2a20;border-radius:22px;padding:clamp(20px,3vw,32px);display:grid;gap:12px}
+form input,form textarea{background:#fff;color:#3b2a20;border-color:#e3d2bd}
+form .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:480px){form .row{grid-template-columns:1fr}}
+.sum{background:#f3ece0;border-radius:14px;padding:12px 16px;font-size:15px}
+.sum b{color:#5f7569}
+#msg{border-radius:14px;padding:14px 16px;background:#eef3f0;color:#2f4038;display:none}
+#msg.on{display:block}#msg.err{background:#fbe4da;color:#7a2d14}
+#msg ol{margin:6px 0 0;padding-inline-start:20px}
+.prog{height:8px;border-radius:4px;background:#e3d2bd;overflow:hidden;margin-top:8px}.prog i{display:block;height:100%;background:var(--sage);width:0}
+footer{padding:28px max(5vw,16px);text-align:center;color:var(--soft);font-size:15px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<nav><div class="in"><b>Our Family Game</b><span style="display:flex;gap:14px;align-items:center"><a href="../" lang="he" dir="rtl" style="color:inherit;font-weight:600">עברית</a><a class="btn" href="#build">Order</a></span></div></nav>
+
+<section class="band hero"><div class="in">
+  <div>
+    <h1>Getting the family to the table is hard. This game does it for you.</h1>
+    <p class="lead">A board game shaped like a book that opens into a whole house on a Friday afternoon. Every character card has a photo of someone from your family, and whoever gathers them to the table tells a story about them. Funny, moving, and fun for everyone from age 7 to Grandpa.</p>
+    <div class="acts"><a class="btn" href="#build">Build our cards</a><a class="btn ghost" href="#promo">Watch the video</a></div>
+    <p class="hint" style="margin-top:14px">Launch price: ₪590</p>
+  </div>
+  <div class="art"><div class="show">
+    <div class="track" id="track" tabindex="0" aria-label="Game photos">
+      <figure><img src="../img/h1.jpg" alt="The closed book: Our Family Game" width="1200" height="1200"></figure>
+      <figure><img src="../img/h2.jpg" alt="The book open: the house board, the tray and the character cards" width="1200" height="1200" loading="lazy"></figure>
+      <figure><img src="../img/h3.jpg" alt="The family's 19 character cards" width="1200" height="1200" loading="lazy"></figure>
+      <figure><img src="../img/h4.jpg" alt="Grandma Devora's character card with a story card" width="1200" height="1200" loading="lazy"></figure>
+      <figure><img src="../img/h5.jpg" alt="The time card at the centre of the table, with the pawns around it" width="1200" height="1200" loading="lazy"></figure>
+      <figure><img src="../img/h6.jpg" alt="Event card: someone runs off from the table" width="1200" height="1200" loading="lazy"></figure>
+      <figure><img src="../img/h7.jpg" alt="The book in its slipcase on the bookshelf" width="1200" height="1200" loading="lazy"></figure>
+    </div>
+    <div class="sctl"><button type="button" id="prev" aria-label="Previous">‹</button><div class="dots" id="dots"></div><button type="button" id="next" aria-label="Next">›</button></div>
+  </div></div>
+</div></section>
+
+<section class="band video" id="promo"><div class="in">
+  <div>
+    <h2>This is what it looks like around the table</h2>
+    <p>Friday afternoon. The guests are on their way, the food isn't ready, and everyone has vanished to a different corner of the house. Before Kiddush you need to bring them all back to the table, one by one, through stories.</p><p class="hint">The video is in Hebrew.</p>
+  </div>
+  <video controls playsinline preload="metadata" poster="../img/poster-hd.jpg" src="../promo-hd.mp4" aria-label="Short video about the game"></video>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>How to play</h2>
+  <p class="lead">3 to 6 players, one die, about half an hour.</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>Open the book</h3><p>The cover opens into a house board with 10 places, from the kitchen and living room to Grandma and Grandpa's house. In every place a character card waits face down, with a story card underneath.</p></div>
+    <div class="step"><div class="n">2</div><h3>Gather the family</h3><p>Step into a place, flip the card and tell the story on the story card, about the relative in the photo, right here in this place. Whoever knows them best confirms it.</p></div>
+    <div class="step"><div class="n">3</div><h3>Take them on the way</h3><p>Land on another player in the hallway? Take a character from them, and tell a story you share with that person.</p></div>
+    <div class="step"><div class="n">4</div><h3>The clock is ticking</h3><p>Each round a time card flips, and when you roll a 1, someone runs off from the table. At the end, whoever has seated the most characters at the table wins.</p></div>
+  </div>
+</div></section>
+
+<section class="band build" id="build"><div class="in">
+  <div class="bhead">
+    <div>
+      <h2>Build your family's cards</h2>
+      <p class="lead" style="margin:0">Upload a photo for each family member, write a name and pick a sentence. You see exactly how the card will come out in print.</p>
+    </div>
+    <div class="count" id="count"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="tips">
+    <div><b>Which photo?</b> One person per photo, face close and clear, in daylight. A phone photo is fine.</div>
+    <div><b>How many characters?</b> At least 10, one for each place in the house. Close friends, neighbours and pets are welcome too.</div>
+    <div><b>Tap a card</b> to edit it: move and zoom the photo, name and sentence.</div>
+  </div>
+
+  <h2 style="margin-top:44px">What's your family's style?</h2>
+  <p class="lead" style="margin:0">The time and event cards come in the version you choose. Everything else is the same.</p>
+  <div class="styles" id="styles">
+    <button type="button" class="sty" data-s="Shabbat-observant" aria-pressed="true">
+      <h3>Shabbat-observant family</h3>
+      <div>Time counts down to Friday-night Kiddush.</div>
+      <ol><li>Two hours to Shabbat. Quick, tidy up!</li><li>The cholent is on the hotplate</li><li>Candle lighting, off to shul</li><li>Kiddush. The Shabbat meal begins!</li></ol>
+      <div class="ev"><b>Event:</b> The kugel was left on the hotplate</div>
+    </button>
+    <button type="button" class="sty" data-s="Traditional / secular" aria-pressed="false">
+      <h3>Traditional or secular family</h3>
+      <div>Time counts down until the food is on the table.</div>
+      <ol><li>Two hours to dinner. Quick, tidy up!</li><li>The pot is on the stove</li><li>Lighting the candles</li><li>Food's on the table. Everyone sit down!</li></ol>
+      <div class="ev"><b>Event:</b> The schnitzels are burning</div>
+    </button>
+  </div>
+</div></section>
+
+<section class="band box"><div class="in">
+  <h2>What's in the game</h2>
+  <ul>
+    <li>A book-sized hardcover that opens into the house board and looks great on the shelf</li>
+    <li>Character cards with your photos, a name and a sentence for each</li>
+    <li>10 story cards</li>
+    <li>9 time cards and 10 event cards, in the style you chose</li>
+    <li>6 pawns and a die</li>
+    <li>A rules booklet, a padded tray with a place for everything, and a slipcase for the bookshelf</li>
+  </ul>
+</div></section>
+
+<section class="band"><div class="in">
+  <h2>For Shabbat, and as a gift</h2>
+  <div class="gifts">
+    <div class="gift"><h3>A Shabbat game</h3><p>After the meal, while everyone is still around the table. A die, cards and stories about the family.</p></div>
+    <div class="gift"><h3>A milestone birthday</h3><p>For Grandpa's 70th or Mom's 60th. A gift all the grandchildren play that same evening.</p></div>
+    <div class="gift"><h3>An anniversary</h3><p>Fifty years of stories on one table. The parents in the middle, the children and grandchildren all around them.</p></div>
+  </div>
+</div></section>
+
+<section class="band order" id="order"><div class="in">
+  <div>
+    <h2>Send your order</h2>
+    <p class="price">Launch price: <b>₪590</b></p>
+    <p>One click creates two files, the print file of your cards and an order summary, and you send them to us on WhatsApp. We'll get back to you for a final check before printing.</p>
+    <p>Payment in advance, after your approval:</p>
+    <div class="pay"><span>Bit</span><span>PayBox</span></div>
+  </div>
+  <form id="f" novalidate>
+    <div class="sum" id="sum"></div>
+    <div class="row">
+      <div><label class="fl" for="fn">Full name</label><input type="text" id="fn" autocomplete="name"></div>
+      <div><label class="fl" for="fp">Phone</label><input type="tel" id="fp" inputmode="tel" autocomplete="tel"></div>
+    </div>
+    <div class="row">
+      <div><label class="fl" for="ff">Family name (for the file)</label><input type="text" id="ff" autocomplete="family-name"></div>
+      <div><label class="fl" for="fc">City for delivery</label><input type="text" id="fc" autocomplete="address-level2"></div>
+    </div>
+    <div><label class="fl" for="fo">Notes (optional)</label><textarea id="fo" rows="2"></textarea></div>
+    <button class="btn" type="submit" id="go">Send the order on WhatsApp</button>
+    <div class="prog" id="prog" hidden><i></i></div>
+    <div id="msg" role="status"></div>
+  </form>
+</div></section>
+
+<dialog id="dlg" aria-label="Edit card">
+  <div class="ed">
+    <div>
+      <div class="cw" id="edcw"><canvas id="edc" width="552" height="752"></canvas></div>
+      <label for="zoom">Photo size (drag the photo to move it)</label>
+      <input type="range" id="zoom" min="1" max="3" step="0.01" value="1">
+      <div class="qual" id="qual"></div>
+      <label class="btn ghost" style="margin-top:8px;width:100%">Replace photo<input type="file" id="rep" accept="image/*" style="position:absolute;width:1px;height:1px;opacity:0"></label>
+    </div>
+    <div>
+      <label for="ename">Name or nickname</label>
+      <input type="text" id="ename" maxlength="18" placeholder="e.g. Grandma Rachel">
+            <span class="fl">Sentence on the card</span>
+      <div class="sents" id="sents"></div>
+      <label for="eown">Or write your own</label>
+      <input type="text" id="eown" maxlength="34" placeholder="Up to 34 characters">
+    </div>
+  </div>
+  <div class="edbar">
+    <button type="button" class="btn ghost" id="del">Delete card</button>
+    <button type="button" class="btn sage" id="done">Save</button>
+  </div>
+</dialog>
+
+<footer>Our Family Game · Boaz <span style="white-space:nowrap">+972-54-450-1480</span> · ourfamgame@gmail.com</footer>
+
+<script src="../jspdf.umd.min.js"></script>
+<script>
+{
+const WA='972544501480';
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- slideshow ---------- */
+{
+  const tr=$('track'),figs=[...tr.children];let cur=0,timer;
+  $('dots').innerHTML=figs.map((f,i)=>`<button type="button" aria-label="Photo ${i+1}"></button>`).join('');
+  const dots=[...$('dots').children];
+  const mark=()=>dots.forEach((d,i)=>d.setAttribute('aria-current',i===cur));
+  const go=i=>{cur=(i+figs.length)%figs.length;tr.scrollTo({left:figs[cur].offsetLeft-figs[0].offsetLeft,behavior:'smooth'});mark()};
+  const stop=()=>clearInterval(timer);
+  tr.addEventListener('scroll',()=>{const i=Math.round(Math.abs(tr.scrollLeft)/(tr.clientWidth||1));if(i!==cur){cur=i;mark()}},{passive:true});
+  $('dots').addEventListener('click',e=>{const i=dots.indexOf(e.target);if(i>-1){go(i);stop()}});
+  $('next').onclick=()=>{go(cur+1);stop()};$('prev').onclick=()=>{go(cur-1);stop()};
+  tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){go(cur+1);stop()}if(e.key==='ArrowLeft'){go(cur-1);stop()}});
+  tr.addEventListener('pointerdown',stop);
+  mark();
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>go(cur+1),4500);
+}
+
+/* ---------- sentences (male, female) ---------- */
+const S=['The heart of the family', 'Always has a joke', 'Makes the best cholent', 'Can fix anything', 'First to help', 'Gets lost on every trip', 'Always smiling', 'Knows the whole neighbourhood', 'Has a story about everything', 'Never gives up', 'The best listener', 'Always brings a cake', 'Champion of “five more minutes”', 'Keeps the whole family organised', 'Keeps all the photos', 'Knows where everything is', "Can't sleep without a book", 'Loves to travel', 'Gives the tightest hugs', 'Always tells the truth', 'Board game expert', 'Cooks without a recipe', 'Dances at every party', 'The best with the kids', 'Has hands of gold', 'Asks all the questions', 'Always late, but always comes', 'Remembers every birthday', 'Gives the best advice', 'Never a dull moment'];
+
+/* ---------- card drawing: 69x94 mm page = 63x88 trim + 3 mm bleed ---------- */
+const MM=69,MH=94,FONT='"Secular One",Assistant,sans-serif';
+function fitText(ctx,txt,size,maxW){let s=size;ctx.font=`${s}px ${FONT}`;while(ctx.measureText(txt).width>maxW&&s>size*.55){s*=.95;ctx.font=`${s}px ${FONT}`}return s}
+function wrap(ctx,txt,maxW){const w=txt.split(/\s+/);const L=[];let cur='';for(const x of w){const t=cur?cur+' '+x:x;if(ctx.measureText(t).width>maxW&&cur){L.push(cur);cur=x}else cur=t}if(cur)L.push(cur);return L}
+function drawCard(cv,c){
+  const ctx=cv.getContext('2d'),W=cv.width,s=W/MM;cv.height=Math.round(MH*s);
+  ctx.fillStyle='#fbf3e4';ctx.fillRect(0,0,W,cv.height);
+  const A=MM*s; // photo square 69x69 mm from the top edge
+  if(c.img){const iw=c.img.width,ih=c.img.height,k=Math.max(A/iw,A/ih)*c.z,dw=iw*k,dh=ih*k;
+    const x=(A-dw)/2+c.x*A,y=(A-dh)/2+c.y*A;
+    ctx.save();ctx.beginPath();ctx.rect(0,0,A,A);ctx.clip();ctx.drawImage(c.img,x,y,dw,dh);ctx.restore()}
+  else{ctx.fillStyle='#e7dccb';ctx.fillRect(0,0,A,A)}
+  const bt=(3+88-28)*s; // band top
+  const g=ctx.createLinearGradient(0,bt-3*s,0,bt);g.addColorStop(0,'rgba(251,243,228,0)');g.addColorStop(1,'#fbf3e4');
+  ctx.fillStyle=g;ctx.fillRect(0,bt-3*s,W,3*s);ctx.fillStyle='#fbf3e4';ctx.fillRect(0,bt,W,cv.height-bt);
+  ctx.direction='ltr';ctx.textAlign='center';ctx.textBaseline='alphabetic';
+  const cx=W/2,name=c.name||'Name here';
+  const ns=fitText(ctx,name,8.82*s,55*s);ctx.fillStyle=c.name?'#5f7569':'#a9b5ae';
+  const ny=bt+1.5*s+ns*.92;ctx.fillText(name,cx,ny);
+  const ly=bt+1.5*s+8.82*s*1.05+2.2*s;ctx.globalAlpha=.5;ctx.fillStyle='#7b8f86';ctx.fillRect(cx-7*s,ly,14*s,.5*s);ctx.globalAlpha=1;
+  const t=c.t||'';if(t){let ts=5.29*s;ctx.font=`${ts}px ${FONT}`;let L=wrap(ctx,t,57*s);
+    while(L.length>2&&ts>3.6*s){ts*=.94;ctx.font=`${ts}px ${FONT}`;L=wrap(ctx,t,57*s)}
+    ctx.fillStyle='#7b8f86';const ty=ly+.5*s+2*s;L.forEach((l,i)=>ctx.fillText(l,cx,ty+ts*.92+i*ts*1.15))}
+}
+const quality=c=>c.img?Math.min(c.img.width,c.img.height)/c.z:0; // source pixels across the 69 mm photo
+
+/* ---------- state + saving in this browser ---------- */
+let chars=[],style='Shabbat-observant',seq=1,isSample=true;
+const SAMPLE={id:0,name:'Grandma Rachel',g:'f',t:'The heart of the family',z:1,x:0,y:0,img:null,sample:true};
+const sampleImg=new Image();sampleImg.src='../img/sample.jpg';sampleImg.onload=()=>{SAMPLE.img=sampleImg;render()};
+const DB={open:()=>new Promise((r,j)=>{const q=indexedDB.open('ofg-order-en',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>r(q.result);q.onerror=()=>j(q.error)}),
+  async put(k,v){const d=await this.open();return new Promise(r=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=r;t.onerror=r})},
+  async get(k){const d=await this.open();return new Promise(r=>{const q=d.transaction('kv').objectStore('kv').get(k);q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)})}};
+let saveT;function save(){clearTimeout(saveT);saveT=setTimeout(()=>{try{DB.put('order',{style,seq,chars:chars.map(({img,...c})=>c),form:['fn','fp','ff','fc','fo'].map(i=>$(i).value)}).catch(()=>{})}catch(e){}},400)}
+async function loadImg(blob){const url=URL.createObjectURL(blob);const im=new Image();im.src=url;await im.decode();
+  // keep at most 2000 px on the long side: enough for 300 dpi on the 69 mm photo, light on phones
+  const m=2000/Math.max(im.width,im.height);if(m>=1)return {img:im,blob};
+  const cv=document.createElement('canvas');cv.width=Math.round(im.width*m);cv.height=Math.round(im.height*m);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);URL.revokeObjectURL(url);
+  const b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));const im2=new Image();im2.src=URL.createObjectURL(b);await im2.decode();return {img:im2,blob:b}}
+
+/* ---------- grid ---------- */
+function render(){
+  const list=chars.length?chars:[SAMPLE];
+  $('grid').innerHTML=list.map((c,i)=>`<button type="button" class="tile" data-i="${chars.length?i:-1}" aria-label="${esc(c.name||'Card without a name')}"><div class="cw"><canvas width="300" height="409"></canvas></div>${c.sample?'<span class="ex">Example</span>':''}${!c.sample&&(!c.name||!c.t)?'<span class="warn">Name or sentence missing</span>':(!c.sample&&quality(c)<650?'<span class="warn">Small photo</span>':'')}</button>`).join('')+
+   `<label class="add"><span>+</span>Add family members<small style="font-weight:400">You can pick several photos at once</small><input type="file" id="files" accept="image/*" multiple></label>`;
+  [...$('grid').querySelectorAll('canvas')].forEach((cv,i)=>drawCard(cv,list[i]));
+  $('files').addEventListener('change',e=>addFiles(e.target.files));
+  const n=chars.length,ok=chars.filter(c=>c.name&&c.t).length;
+  $('count').textContent=n?`${n} character${n===1?'':'s'}${n<10?`, ${10-n} more needed`:''}`:'No characters yet';
+  summary();
+}
+async function addFiles(fl){for(const f of fl){if(!f.type.startsWith('image/'))continue;try{const {img,blob}=await loadImg(f);chars.push({id:seq++,name:'',g:'m',t:'',z:1,x:0,y:0,img,blob})}catch(e){}}
+  render();save();const first=chars.findIndex(c=>!c.name);if(first>-1)openEd(first)}
+$('grid').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;const i=+t.dataset.i;if(i<0){document.getElementById('files').click();return}openEd(i)});
+
+/* ---------- editor ---------- */
+let ei=-1;const dlg=$('dlg'),edc=$('edc');
+function openEd(i){ei=i;const c=chars[i];$('ename').value=c.name;$('eown').value=S.includes(c.t)?'':c.t;$('zoom').value=c.z;edRender();if(!dlg.open)dlg.showModal()}
+function edRender(){const c=chars[ei];if(!c)return;drawCard(edc,c);
+  $('sents').innerHTML=S.map(t=>`<button type="button" class="chip" aria-pressed="${t===c.t}">${esc(t)}</button>`).join('');
+  const q=quality(c);$('qual').className='qual'+(q<650?' bad':'');$('qual').textContent=q<650?'This photo is too small and may print blurry. Use a larger photo, or zoom out.':'Photo quality is good for print.'}
+$('ename').addEventListener('input',e=>{chars[ei].name=e.target.value.trim();edRender()});
+$('sents').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;chars[ei].t=b.textContent;$('eown').value='';edRender()});
+$('eown').addEventListener('input',e=>{const v=e.target.value.trim();if(v)chars[ei].t=v;edRender()});
+$('zoom').addEventListener('input',e=>{chars[ei].z=+e.target.value;edRender()});
+{let drag=null;edc.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,ox:chars[ei].x,oy:chars[ei].y};edc.setPointerCapture(e.pointerId)});
+ edc.addEventListener('pointermove',e=>{if(!drag)return;const c=chars[ei],w=edc.getBoundingClientRect().width;c.x=drag.ox+(e.clientX-drag.x)/w;c.y=drag.oy+(e.clientY-drag.y)/w;edRender()});
+ const up=()=>{drag=null};edc.addEventListener('pointerup',up);edc.addEventListener('pointercancel',up)}
+$('rep').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const {img,blob}=await loadImg(f);Object.assign(chars[ei],{img,blob,z:1,x:0,y:0});$('zoom').value=1;edRender();e.target.value=''});
+$('done').addEventListener('click',()=>dlg.close());
+$('del').addEventListener('click',()=>{chars.splice(ei,1);dlg.close()});
+dlg.addEventListener('close',()=>{render();save()});
+
+/* ---------- style ---------- */
+$('styles').addEventListener('click',e=>{const b=e.target.closest('.sty');if(!b)return;style=b.dataset.s;$('styles').querySelectorAll('.sty').forEach(x=>x.setAttribute('aria-pressed',x===b));summary();save()});
+function summary(){const n=chars.length;$('sum').innerHTML=`<b>${n}</b> character cards · style: <b>${esc(style)}</b>${n<10?` · <span style="color:#a8471f">at least 10 characters needed</span>`:''}`}
+['fn','fp','ff','fc','fo'].forEach(i=>$(i).addEventListener('input',save));
+
+/* ---------- order files ---------- */
+const say=(html,err)=>{const m=$('msg');m.className='on'+(err?' err':'');m.innerHTML=html};
+function summaryCanvas(info){ // A4 page at 150 dpi
+  const cv=document.createElement('canvas');cv.width=1240;cv.height=1754;const x=cv.getContext('2d');
+  x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.direction='ltr';x.textAlign='left';x.fillStyle='#3b2a20';
+  x.font=`64px ${FONT}`;x.fillText('Order: Our Family Game',80,120);
+  x.font='34px Assistant, Arial';const rows=[['Date',info.date],['Name',info.name],['Phone',info.phone],['Family',info.fam],['City',info.city||'-'],['Style',style],['Characters',String(chars.length)],['Language','English'],['Notes',info.notes||'-']];
+  rows.forEach(([k,v],i)=>{x.fillStyle='#7a6252';x.fillText(k+':',80,200+i*48);x.fillStyle='#3b2a20';x.fillText(v,300,200+i*48)});
+  const cols=6,cw=170,chh=Math.round(cw*94/69),top=660;
+  chars.forEach((c,i)=>{const cc=document.createElement('canvas');cc.width=cw;drawCard(cc,c);const col=i%cols,row=Math.floor(i/cols);
+    const X=80+col*(cw+18),Y=top+row*(chh+52);x.drawImage(cc,X,Y);x.fillStyle='#3b2a20';x.textAlign='center';x.font='22px Assistant, Arial';x.fillText(`${i+1}. ${c.name}`,X+cw/2,Y+chh+28);x.textAlign='left'});
+  x.font='22px Assistant, Arial';x.fillStyle='#7a6252';x.fillText('Print file: one card per page, 3 mm bleed on every side, 300 dpi',80,1710);
+  return cv}
+async function buildFiles(info){
+  const {jsPDF}=window.jspdf;const prog=$('prog'),bar=prog.firstElementChild;prog.hidden=false;
+  const doc=new jsPDF({unit:'mm',format:[MM,MH],orientation:'portrait',compress:true});
+  const cv=document.createElement('canvas');cv.width=Math.round(MM/25.4*300); // 815 px = 300 dpi
+  for(let i=0;i<chars.length;i++){if(i)doc.addPage([MM,MH],'portrait');drawCard(cv,chars[i]);
+    doc.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',0,0,MM,MH,undefined,'FAST');
+    {const k=72/25.4;doc.getCurrentPageInfo().pageContext.trimBox={bottomLeftX:3*k,bottomLeftY:3*k,topRightX:(MM-3)*k,topRightY:(MH-3)*k}}
+    bar.style.width=Math.round((i+1)/(chars.length+1)*100)+'%';await new Promise(r=>setTimeout(r,0))}
+  const sd=new jsPDF({unit:'mm',format:'a4'});sd.addImage(summaryCanvas(info).toDataURL('image/jpeg',.9),'JPEG',0,0,210,297);
+  bar.style.width='100%';
+  const tag=(info.phone.replace(/\D/g,'')||'order')+'-'+info.date.replace(/\./g,'');
+  return [new File([doc.output('blob')],`cards-print-EN-${tag}.pdf`,{type:'application/pdf'}),new File([sd.output('blob')],`order-summary-EN-${tag}.pdf`,{type:'application/pdf'})]}
+$('f').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const info={name:$('fn').value.trim(),phone:$('fp').value.trim(),fam:$('ff').value.trim(),city:$('fc').value.trim(),notes:$('fo').value.trim(),date:new Date().toLocaleDateString('he-IL')};
+  const miss=[];if(chars.length<10)miss.push('at least 10 characters');if(chars.some(c=>!c.name||!c.t))miss.push('a name and sentence on every card');if(!info.name)miss.push('full name');if(!info.phone)miss.push('phone');
+  if(miss.length){say('Missing: '+esc(miss.join(', '))+'.',1);return}
+  if(!info.fam)info.fam=info.name;
+  const go=$('go');go.disabled=true;say('Preparing your files...');
+  let files;try{files=await buildFiles(info)}catch(err){go.disabled=false;$('prog').hidden=true;say('Something went wrong creating the files. Please try again, or message us on WhatsApp.',1);return}
+  const text=`New order: Our Family Game (English)\nThe ${info.fam} family\n${info.name}, ${info.phone}${info.city?', '+info.city:''}\nStyle: ${style}\n${chars.length} characters: ${chars.map(c=>c.name).join(', ')}${info.notes?'\nNotes: '+info.notes:''}`;
+  const wa=`https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+  go.disabled=false;
+  try{if(navigator.canShare&&navigator.canShare({files})){await navigator.share({files,text});say('Sent! In the share window, pick WhatsApp and choose "Boaz, Our Family Game" (+972-54-450-1480). If you haven\'t sent it yet, you can <a href="'+wa+'" target="_blank" rel="noopener">open the chat here</a> and attach the files.');return}}catch(err){if(err&&err.name==='AbortError'){say('Sharing was cancelled. You can tap again.');return}}
+  // no file sharing here (computer): save both files, then open the chat
+  files.forEach(f=>{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove()});
+  say(`Two files were saved to your computer: <b>${esc(files[0].name)}</b> and <b>${esc(files[1].name)}</b>.<ol><li><a href="${wa}" target="_blank" rel="noopener">Open the WhatsApp chat</a>. The message is already written.</li><li>Attach both files from your Downloads folder and send.</li></ol>`);
+});
+
+/* ---------- restore a saved draft ---------- */
+(async()=>{try{const d=await DB.get('order');if(d&&d.chars&&d.chars.length){style=d.style||style;seq=d.seq||seq;
+  $('styles').querySelectorAll('.sty').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s===style));
+  for(const c of d.chars){try{const {img}=await loadImg(c.blob);chars.push({...c,img})}catch(e){}}
+  (d.form||[]).forEach((v,i)=>{const el=$(['fn','fp','ff','fc','fo'][i]);if(el&&!el.value)el.value=v})}}catch(e){}
+  render()})();
+document.fonts.load(`40px ${FONT}`).then(render);
+render();
+}
+</script>
+</body>
+</html>

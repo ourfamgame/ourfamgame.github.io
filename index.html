@@ -44,13 +44,15 @@ nav .btn{min-height:44px;padding:0 20px;font-size:16px}
 .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .track::-webkit-scrollbar{display:none}
 .track figure{flex:0 0 100%;margin:0;scroll-snap-align:start}
-.track img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.track img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
 .sctl{display:flex;align-items:center;justify-content:center;gap:10px;padding:6px;background:var(--card)}
 .sctl button{width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--ink);font-size:26px;cursor:pointer}
 .dots{display:flex;gap:4px}
 .dots button{font-size:0;position:relative}
 .dots button::after{content:"";position:absolute;inset:17px;border-radius:50%;background:var(--line)}
 .dots button[aria-current=true]::after{background:var(--terra)}
+.sctl .dots button{width:30px}.dots button::after{inset:17px 10px}
+nav b{white-space:nowrap}@media(max-width:420px){nav b{font-size:18px}}
 /* video */
 .video{background:var(--sage);color:#fff}
 .video .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center}
@@ -137,7 +139,7 @@ footer{padding:28px max(5vw,16px);text-align:center;color:var(--soft);font-size:
 </style>
 </head>
 <body>
-<nav><div class="in"><b>המשחק המשפחתי שלנו</b><a class="btn" href="#build">להזמנה</a></div></nav>
+<nav><div class="in"><b>המשחק המשפחתי שלנו</b><span style="display:flex;gap:14px;align-items:center"><a href="en/" lang="en" dir="ltr" style="color:inherit;font-weight:600">English</a><a class="btn" href="#build">להזמנה</a></span></div></nav>
 
 <section class="band hero"><div class="in">
   <div>
@@ -148,11 +150,13 @@ footer{padding:28px max(5vw,16px);text-align:center;color:var(--soft);font-size:
   </div>
   <div class="art"><div class="show">
     <div class="track" id="track" tabindex="0" aria-label="תמונות המשחק">
-      <figure><img src="img/s1.jpg" alt="הספר נפתח, ובפנים המגש עם קלפי הדמויות של המשפחה" width="1080" height="1080"></figure>
-      <figure><img src="img/s2.jpg" alt="הלוח של הבית פתוח, עם החיילים סביב שולחן הסעודה" width="1080" height="1080" loading="lazy"></figure>
-      <figure><img src="img/s3.jpg" alt="רגע במשחק: קלף הדמות של סבתא וקלף סיפור לידה" width="1080" height="1080" loading="lazy"></figure>
-      <figure><img src="img/s4.jpg" alt="קלף אירוע: מישהו בורח מהשולחן" width="1080" height="1080" loading="lazy"></figure>
-      <figure><img src="img/s5.jpg" alt="הספר בשרוול שלו, במדף הספרים" width="1080" height="1080" loading="lazy"></figure>
+      <figure><img src="img/h1.jpg" alt="הספר הסגור: המשחק המשפחתי שלנו" width="1200" height="1200"></figure>
+      <figure><img src="img/h2.jpg" alt="הספר פתוח: הלוח של הבית, המגש וקלפי הדמויות" width="1200" height="1200" loading="lazy"></figure>
+      <figure><img src="img/h3.jpg" alt="19 קלפי הדמויות של המשפחה" width="1200" height="1200" loading="lazy"></figure>
+      <figure><img src="img/h4.jpg" alt="קלף הדמות של סבתא דבורה עם קלף סיפור" width="1200" height="1200" loading="lazy"></figure>
+      <figure><img src="img/h5.jpg" alt="קלף הזמן במרכז השולחן, והחיילים סביבו" width="1200" height="1200" loading="lazy"></figure>
+      <figure><img src="img/h6.jpg" alt="קלף אירוע: מישהו בורח מהשולחן" width="1200" height="1200" loading="lazy"></figure>
+      <figure><img src="img/h7.jpg" alt="הספר בשרוול שלו, במדף הספרים" width="1200" height="1200" loading="lazy"></figure>
     </div>
     <div class="sctl"><button type="button" id="prev" aria-label="הקודמת">‹</button><div class="dots" id="dots"></div><button type="button" id="next" aria-label="הבאה">›</button></div>
   </div></div>
@@ -163,7 +167,7 @@ footer{padding:28px max(5vw,16px);text-align:center;color:var(--soft);font-size:
     <h2>ככה זה נראה סביב השולחן</h2>
     <p>יום שישי בצהריים. האורחים בדרך, האוכל עוד לא מוכן, וכל אחד נעלם למקום אחר בבית. עד הקידוש צריך להחזיר את כולם לשולחן, אחד אחד, דרך הסיפורים.</p>
   </div>
-  <video controls playsinline preload="metadata" poster="img/poster.jpg" src="promo.mp4" aria-label="סרטון קצר על המשחק"></video>
+  <video controls playsinline preload="metadata" poster="img/poster-hd.jpg" src="promo-hd.mp4" aria-label="סרטון קצר על המשחק"></video>
 </div></section>
 
 <section class="band"><div class="in">
@@ -282,7 +286,7 @@ footer{padding:28px max(5vw,16px);text-align:center;color:var(--soft);font-size:
   </div>
 </dialog>
 
-<footer>המשחק המשפחתי שלנו · Our Family Game · בועז <span dir="ltr">054-4501480</span> · <span dir="ltr">ourfamgame@gmail.com</span></footer>
+<footer>המשחק המשפחתי שלנו · Our Family Game · בועז <span dir="ltr" style="white-space:nowrap">054-4501480</span> · <span dir="ltr">ourfamgame@gmail.com</span></footer>
 
 <script src="jspdf.umd.min.js"></script>
 <script>
